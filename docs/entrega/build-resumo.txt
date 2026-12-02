@@ -1,0 +1,11 @@
+[INFO] --- jacoco:0.8.13:prepare-agent (default) @ servicehub-api ---
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 23.77 s -- in com.servicehub.servicehub_api.AuthIntegrationTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.716 s -- in com.servicehub.servicehub_api.controler.ServicoControllerTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.350 s -- in com.servicehub.servicehub_api.service.ServicoServiceTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.024 s -- in com.servicehub.servicehub_api.ServicehubApiApplicationTests
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.276 s -- in com.servicehub.servicehub_api.v1.ContractV1IntegrationTest
+[INFO] Tests run: 25, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.063 s -- in com.servicehub.servicehub_api.v1.RequestStatusTest
+[INFO] Tests run: 69, Failures: 0, Errors: 0, Skipped: 0
+[INFO] --- jacoco:0.8.13:report (report) @ servicehub-api ---
+[INFO] BUILD SUCCESS
+[INFO] Total time:  42.379 s

@@ -1,0 +1,110 @@
+{
+  "resumo": "15 de 15 aprovados · contrato atendido",
+  "passos": [
+    {
+      "n": 1,
+      "titulo": "API no ar",
+      "ok": true,
+      "status": 200,
+      "motivo": null
+    },
+    {
+      "n": 2,
+      "titulo": "Cadastrar prestador",
+      "ok": true,
+      "status": 201,
+      "motivo": null
+    },
+    {
+      "n": 3,
+      "titulo": "Cadastrar cliente",
+      "ok": true,
+      "status": 201,
+      "motivo": null
+    },
+    {
+      "n": 4,
+      "titulo": "Login do prestador",
+      "ok": true,
+      "status": 200,
+      "motivo": null
+    },
+    {
+      "n": 5,
+      "titulo": "Login do cliente",
+      "ok": true,
+      "status": 200,
+      "motivo": null
+    },
+    {
+      "n": 6,
+      "titulo": "Prestador publica serviço",
+      "ok": true,
+      "status": 201,
+      "motivo": null
+    },
+    {
+      "n": 7,
+      "titulo": "Cliente contrata o serviço",
+      "ok": true,
+      "status": 201,
+      "motivo": null
+    },
+    {
+      "n": 8,
+      "titulo": "Prestador aceita",
+      "ok": true,
+      "status": 200,
+      "motivo": null
+    },
+    {
+      "n": 9,
+      "titulo": "Prestador inicia a execução",
+      "ok": true,
+      "status": 200,
+      "motivo": null
+    },
+    {
+      "n": 10,
+      "titulo": "Prestador conclui",
+      "ok": true,
+      "status": 200,
+      "motivo": null
+    },
+    {
+      "n": 11,
+      "titulo": "Cliente avalia",
+      "ok": true,
+      "status": 201,
+      "motivo": null
+    },
+    {
+      "n": 12,
+      "titulo": "Avaliações do serviço (público)",
+      "ok": true,
+      "status": 200,
+      "motivo": null
+    },
+    {
+      "n": 13,
+      "titulo": "Sem token não cria serviço",
+      "ok": true,
+      "status": 401,
+      "motivo": null
+    },
+    {
+      "n": 14,
+      "titulo": "Cliente não publica serviço",
+      "ok": true,
+      "status": 403,
+      "motivo": null
+    },
+    {
+      "n": 15,
+      "titulo": "Ordem concluída não volta a PENDING",
+      "ok": true,
+      "status": 409,
+      "motivo": null
+    }
+  ]
+}
