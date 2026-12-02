@@ -1,0 +1,54 @@
+name: servicehub-mmm
+services:
+  secrets:
+    image: alpine:3.22
+    entrypoint: ["/bin/sh", "/scripts/init-secrets.sh"]
+    environment:
+      DB_PASS: ${DB_PASS:-}
+      JWT_SECRET: ${JWT_SECRET:-}
+      SERVICEHUB_ADMIN_PASSWORD: ${SERVICEHUB_ADMIN_PASSWORD:-}
+    volumes:
+      - ./docker/init-secrets.sh:/scripts/init-secrets.sh:ro
+      - app_secrets:/secrets
+    restart: "no"
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: servicehub
+      POSTGRES_USER: servicehub
+      POSTGRES_PASSWORD_FILE: /run/secrets/spring.datasource.password
+      TZ: America/Sao_Paulo
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - app_secrets:/run/secrets:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U servicehub -d servicehub"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    depends_on:
+      secrets:
+        condition: service_completed_successfully
+    restart: unless-stopped
+  api:
+    build: .
+    image: servicehub-mmm:${IMAGE_TAG:-local}
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/servicehub
+      SPRING_DATASOURCE_USERNAME: servicehub
+      SERVICEHUB_ADMIN_EMAIL: ${SERVICEHUB_ADMIN_EMAIL:-admin@servicehub.local}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:5173,http://localhost:5174}
+      SERVER_PORT: 8080
+      TZ: America/Sao_Paulo
+    ports:
+      - "${API_PORT:-8090}:8080"
+    volumes:
+      - app_secrets:/run/secrets:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  pg_data:
+  app_secrets:
