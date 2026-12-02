@@ -10,7 +10,7 @@ import io.jsonwebtoken.security.Keys;
 
 @Service
 public class JwtService {
-    private final Key key;
+    private final javax.crypto.SecretKey key;
     private final long expirationMillis;
 
     public JwtService(@Value("${servicehub.jwt.secret}") String secret,
@@ -26,5 +26,12 @@ public class JwtService {
                 .expiration(new Date(now.getTime() + expirationMillis)).signWith(key).compact();
     }
     public String extrairEmail(String token) { return Jwts.parser().verifyWith((javax.crypto.SecretKey) key).build().parseSignedClaims(token).getPayload().getSubject(); }
+    public io.jsonwebtoken.Claims claims(String token) { return Jwts.parser().verifyWith((javax.crypto.SecretKey)key).build().parseSignedClaims(token).getPayload(); }
+    public String gerarV1(String email,Long uid,String role) {
+        Date now=new Date();
+        return Jwts.builder().subject(email).claim("uid",uid).claim("roles",java.util.List.of(role))
+            .claim("apiVersion","v1").issuedAt(now).expiration(new Date(now.getTime()+expirationMillis))
+            .signWith(key,io.jsonwebtoken.Jwts.SIG.HS256).compact();
+    }
     public long getExpirationSeconds() { return expirationMillis / 1000; }
 }

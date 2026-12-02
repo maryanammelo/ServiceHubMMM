@@ -9,6 +9,12 @@ import org.springframework.context.annotation.Configuration;
 
 @Configuration
 public class OpenApiConfig {
+    @Bean org.springdoc.core.models.GroupedOpenApi v1Api() {
+        return org.springdoc.core.models.GroupedOpenApi.builder().group("v1").pathsToMatch("/api/v1/**").build();
+    }
+    @Bean org.springdoc.core.models.GroupedOpenApi legacyApi() {
+        return org.springdoc.core.models.GroupedOpenApi.builder().group("legacy").pathsToMatch("/api/auth/**","/api/servicos/**","/api/usuarios/**").build();
+    }
     @Bean OpenAPI serviceHubOpenAPI() {
         return new OpenAPI().info(new Info().title("ServiceHub API").version("v1")
                 .description("API de serviços com autenticação JWT e perfis ADMIN, PROVIDER e CLIENT."))

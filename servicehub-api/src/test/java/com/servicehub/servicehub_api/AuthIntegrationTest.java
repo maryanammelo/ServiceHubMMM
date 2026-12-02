@@ -28,7 +28,7 @@ import org.springframework.web.context.WebApplicationContext;
 
 @SpringBootTest
 @ActiveProfiles("test")
-class AuthIntegrationTest {
+class AuthIntegrationTest extends PostgresIntegrationSupport {
     private static final String SERVICO = """
         {"nome":" Manutenção ","descricao":"Limpeza de computadores","categoria":"Tecnologia","preco":150.00,"disponivel":true}
         """;
